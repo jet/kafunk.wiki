@@ -38,6 +38,12 @@ The following consumer and producer configuration points are also applicable:
   - [ProducerConfig.batchLingerMs](https://jet.github.io/kafunk/reference/kafunk-producerconfig.html) controls the maximum amount of time to wait before sending a batch of client side produce requests to the server. Increasing this value will increase throughput at the cost of latency.
 
 Note that the tradeoff being made is that of throughput versus latency. For some rules of thumb on tuning the TCP window with respect to network latency, look [here](https://www.dynatrace.com/blog/understanding-application-performance-network-part-tcp-window-size/).
+
+
+#### What is error_code X?
+
+[Kafka Error Codes](https://cwiki.apache.org/confluence/display/KAFKA/A+Guide+To+The+Kafka+Protocol#AGuideToTheKafkaProtocol-ErrorCodes)
+
  
 
 
