@@ -60,6 +60,7 @@ In general, Kafunk handles failed operations by retrying using [RetryPolicy](htt
 A Kafunk consumer handles consumer group failures by rejoining the group. The applicable configuration points are:
 
   - [ConsumerConfig.sessionTimeout](https://jet.github.io/kafunk/reference/kafunk-consumerconfig.html) controls the time window during which a consumer must send heartbeats to the group coordinator, and where failure to do so results in a group rebalance.
+  - [ConsumerConfig.heartbeatFrequency](https://jet.github.io/kafunk/reference/kafunk-consumerconfig.html) controls the number of times heartbeats are sent during `sessionTimeout`.
 
 
 
