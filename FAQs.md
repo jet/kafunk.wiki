@@ -4,7 +4,7 @@ The error event `offsets_not_available_at_group_coordinator` indicates that the 
 
 In either case, the consumer should be pointed to offsets explicitly using either [Consumer.commitOffsets](https://jet.github.io/kafunk/reference/kafunk-consumermodule.html) or [Consumer.commitOffsetsToTime](https://jet.github.io/kafunk/reference/kafunk-consumermodule.html) or the consumer should use [AutoOffsetReset.StartFromTime](https://jet.github.io/kafunk/reference/kafunk-autooffsetreset.html). Note that with the latter, there is potential of message loss.
 
-Additionally for scenario b), if it is possible that a consumer is offline for longer than the offset retention period, then the offset retention period can be extended, either by updating the server side configuration `offsets.retention.minutes` or overriding via `offsetRetentionTime` in [ConsumerConfig](https://jet.github.io/kafunk/reference/kafunk-consumerconfig.html).
+Additionally for scenario b), if it is possible that a consumer is offline for longer than the offset retention period, then the offset retention period can be extended, either by updating the server side configuration `offsets.retention.minutes` or overriding via [ConsumerConfig.offsetRetentionTime](https://jet.github.io/kafunk/reference/kafunk-consumerconfig.html).
 
 #### How do I prevent data loss?
 
