@@ -24,6 +24,17 @@ The applicable [server side configuration](https://kafka.apache.org/documentatio
   - `unclean.leader.election.enable`
   - `log.retention.*`
 
+#### How should I configure Kafunk to run across a WAN?
+
+Increased latencies across a WAN connection can warrant larger TCP window sizes. The applicable configuration points are:
+
+  - [ChanConfig.receiveBufferSize](https://jet.github.io/kafunk/reference/kafunk-chanconfig.html) controls the TCP receive buffer size.
+  - [ChanConfig.sendBufferSize](https://jet.github.io/kafunk/reference/kafunk-chanconfig.html) controls the TCP send buffer size.
+
+For some rules of thumb on tuning the TCP window with respect to network latency, look [here](https://www.dynatrace.com/blog/understanding-application-performance-network-part-tcp-window-size/).
+ 
+
+
 
 
 
