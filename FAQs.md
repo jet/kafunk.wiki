@@ -40,10 +40,20 @@ The following consumer and producer configuration points are also applicable:
 Note that the tradeoff being made is that of throughput versus latency. For some rules of thumb on tuning the TCP window with respect to network latency, look [here](https://www.dynatrace.com/blog/understanding-application-performance-network-part-tcp-window-size/).
 
 
+#### How do I consumer faster?
+
+See *How should I configure Kafunk to run across a WAN?*
+
+
+#### How do I produce faster?
+
+See *How should I configure Kafunk to run across a WAN?*
+
+
+
 #### What is error_code X?
 
 [Kafka Error Codes](https://cwiki.apache.org/confluence/display/KAFKA/A+Guide+To+The+Kafka+Protocol#AGuideToTheKafkaProtocol-ErrorCodes)
-
 
 #### How does Kafunk handle failures?
 
