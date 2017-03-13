@@ -30,6 +30,9 @@ Increased latencies across a WAN connection can warrant larger TCP window sizes.
 
   - [ChanConfig.receiveBufferSize](https://jet.github.io/kafunk/reference/kafunk-chanconfig.html) controls the TCP receive buffer size.
   - [ChanConfig.sendBufferSize](https://jet.github.io/kafunk/reference/kafunk-chanconfig.html) controls the TCP send buffer size.
+
+The following consumer and producer configuration points are also applicable:
+
   - [ConsumerConfig.fetchMaxBytes](https://jet.github.io/kafunk/reference/kafunk-consumerconfig.html) controls the maximum amount of data Kafka will send for each partition of a fetch request. Increasing this value will increase throughput. Note however that setting this value too high may cause heartbeat requests to slow down beyond the session timeout period, causing the consumer instance to be ejected from the group.
   - [ProducerConfig.batchSizeBytes](https://jet.github.io/kafunk/reference/kafunk-producerconfig.html) controls the maximum size of a batch of client side produce requests before being sent to the server. Increasing this value will increase throughput at the cost of latency.
   - [ProducerConfig.batchLingerMs](https://jet.github.io/kafunk/reference/kafunk-producerconfig.html) controls the maximum amount of time to wait before sending a batch of client side produce requests to the server. Increasing this value will increase throughput at the cost of latency.
