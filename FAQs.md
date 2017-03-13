@@ -1,3 +1,7 @@
+#### What is error_code X?
+
+[Kafka Error Codes](https://cwiki.apache.org/confluence/display/KAFKA/A+Guide+To+The+Kafka+Protocol#AGuideToTheKafkaProtocol-ErrorCodes)
+
 #### What is `offsets_not_available_at_group_coordinator`?
 
 The error event `offsets_not_available_at_group_coordinator` indicates that the Kafka broker responsible for storing a consumer's offsets, doesn't have offsets for some or all of the partitions for a given topic, consumer group combination. This can happen if the consumer's [autoOffsetReset](https://jet.github.io/kafunk/reference/kafunk-consumerconfig.html) strategy is set to [AutoOffsetReset.Halt](https://jet.github.io/kafunk/reference/kafunk-autooffsetreset.html) or [AutoOffsetReset.TryStartFromCommittedOffsets](https://jet.github.io/kafunk/reference/kafunk-autooffsetreset.html) and a) the consumer is running for the first time or b) the consumer hasn't committed offsets for longer than the offset retention period.
@@ -49,11 +53,6 @@ See *How should I configure Kafunk to run across a WAN?*
 
 See *How should I configure Kafunk to run across a WAN?*
 
-
-
-#### What is error_code X?
-
-[Kafka Error Codes](https://cwiki.apache.org/confluence/display/KAFKA/A+Guide+To+The+Kafka+Protocol#AGuideToTheKafkaProtocol-ErrorCodes)
 
 #### How does Kafunk handle failures?
 
