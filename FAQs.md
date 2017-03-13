@@ -1,0 +1,22 @@
+### What is `offsets_not_available_at_group_coordinator`?
+
+The error event `offsets_not_available_at_group_coordinator` indicates that the Kafka broker responsible for storing a consumer's offsets, doesn't have offsets for some or all of the partitions for a given topic, consumer group combination. This can happen if the consumer's [autoOffsetReset](https://jet.github.io/kafunk/reference/kafunk-consumerconfig.html) strategy is set to `AutoOffsetReset.Halt` or `AutoOffsetReset.TryStartFromCommittedOffsets` and a) the consumer is running for the first time or b) the consumer hasn't committed offsets for longer than the offset retention period.
+
+In either case, the consumer should be pointed to offsets explicitly using either `Consumer.commitOffsets` or `Consumer.commitOffsetsToTime` or the consumer should use `AutoOffsetReset.StartFromTime`. Note that with the latter, there is potential of message loss.
+
+Additionally for scenario b), if it is possible that a consumer is offline for longer than the offset retention period, then the offset retention period can be extended, either by updating the server side configuration `offsets.retention.minutes` or overriding via `offsetRetentionTime` in [ConsumerConfig](https://jet.github.io/kafunk/reference/kafunk-consumerconfig.html).
+
+### How do I prevent data loss?
+
+By default, Kafunk is configured to either prevent data loss or to fail fast in case a potential loss of data has been detected. The applicable Kafunk configuration points are:
+
+  - [ProducerConfig.requiredAcks](https://jet.github.io/kafunk/reference/kafunk-producerconfig.html) = [RequiredAcks.AllInSync](https://jet.github.io/kafunk/reference/kafunk-protocol-requiredacksmodule.html): this setting works in conjunction with the server side `min.insync.replicas` setting to determine the number of replicas which acknowledge a produce request. By default, Kafunk requires all in-sync replicas (ISR) to acknowledge a produce request. By default, Kafka configures `min.insync.replicas` = 1 so you may want to increase this setting. Note that this comes as the cost of increased produce latency since more synchronization is required.
+
+  - [ConsumerConfig.autoOffsetReset](https://jet.github.io/kafunk/reference/kafunk-consumerconfig.html) = [AutoOffsetReset.TryStartFromCommittedOffsets](https://jet.github.io/kafunk/reference/kafunk-autooffsetreset.html): this setting controls the behavior of the consumer when it doesn't have offsets to start from and when it detects an out of range offset from a fetch request. The former can happen if the consumer is running for the first time or if the consumer's offsets have been lost due to offset retention. The latter can happen if the consumer is falling behind the topic retention window, or a lagging broker has been elected as the leader for a partition.
+
+  - [ConsumerConfig.offsetRetentionTime](https://jet.github.io/kafunk/reference/kafunk-consumerconfig.html): this setting overrides the server side offset retention setting. This can be used to extend the offset retention window to allow consumers to be offline for longer periods.
+  
+
+
+
+
