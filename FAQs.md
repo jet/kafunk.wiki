@@ -1,4 +1,4 @@
-### What is `offsets_not_available_at_group_coordinator`?
+#### What is `offsets_not_available_at_group_coordinator`?
 
 The error event `offsets_not_available_at_group_coordinator` indicates that the Kafka broker responsible for storing a consumer's offsets, doesn't have offsets for some or all of the partitions for a given topic, consumer group combination. This can happen if the consumer's [autoOffsetReset](https://jet.github.io/kafunk/reference/kafunk-consumerconfig.html) strategy is set to `AutoOffsetReset.Halt` or `AutoOffsetReset.TryStartFromCommittedOffsets` and a) the consumer is running for the first time or b) the consumer hasn't committed offsets for longer than the offset retention period.
 
@@ -6,7 +6,7 @@ In either case, the consumer should be pointed to offsets explicitly using eithe
 
 Additionally for scenario b), if it is possible that a consumer is offline for longer than the offset retention period, then the offset retention period can be extended, either by updating the server side configuration `offsets.retention.minutes` or overriding via `offsetRetentionTime` in [ConsumerConfig](https://jet.github.io/kafunk/reference/kafunk-consumerconfig.html).
 
-### How do I prevent data loss?
+#### How do I prevent data loss?
 
 By default, Kafunk is configured to either prevent data loss or to fail fast in case a potential loss of data has been detected. The applicable Kafunk configuration points are:
 
@@ -16,6 +16,14 @@ By default, Kafunk is configured to either prevent data loss or to fail fast in 
 
   - [ConsumerConfig.offsetRetentionTime](https://jet.github.io/kafunk/reference/kafunk-consumerconfig.html): this setting overrides the server side offset retention setting. This can be used to extend the offset retention window to allow consumers to be offline for longer periods.
   
+The applicable [server side configuration](https://kafka.apache.org/documentation/) points are:
+
+  - `min.insync.replicas`
+  - `offsets.retention.minutes`
+  - `offsets.topic.replication.factor`
+  - `unclean.leader.election.enable`
+  - `log.retention.*`
+
 
 
 
