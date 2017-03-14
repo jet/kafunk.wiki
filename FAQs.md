@@ -1,3 +1,5 @@
+- [What is error_code X?](#what-is-error_code-x)
+
 #### What is error_code X?
 
 [Kafka Error Codes](https://cwiki.apache.org/confluence/display/KAFKA/A+Guide+To+The+Kafka+Protocol#AGuideToTheKafkaProtocol-ErrorCodes)
