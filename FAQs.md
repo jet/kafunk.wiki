@@ -2,7 +2,7 @@
 - [What is `offsets_not_available_at_group_coordinator`?](#what-is-offsets_not_available_at_group_coordinator)
 - [How do I prevent data loss?](#how-do-i-prevent-data-loss)
 - [How should I configure Kafunk to run across a WAN?](#how-should-i-configure-kafunk-to-run-across-a-wan)
-- [How do I consumer faster?](#how-do-i-consume-faster)
+- [How do I consume faster?](#how-do-i-consume-faster)
 - [How do I produce faster?](#how-do-i-produce-faster)
 - [How does Kafunk handle failures?](#how-does-kafunk-handle-failures)
 
