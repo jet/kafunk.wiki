@@ -52,7 +52,7 @@ The following consumer and producer configuration points are also applicable:
 Note that the tradeoff being made is that of throughput versus latency. For some rules of thumb on tuning the TCP window with respect to network latency, look [here](https://www.dynatrace.com/blog/understanding-application-performance-network-part-tcp-window-size/).
 
 
-#### How do I consumer faster?
+#### How do I consume faster?
 
 See *How should I configure Kafunk to run across a WAN?*
 
