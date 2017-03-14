@@ -4,13 +4,14 @@
 - [How should I configure Kafunk to run across a WAN?](#how-should-i-configure-kafunk-to-run-across-a-wan)
 - [How do I consume faster?](#how-do-i-consume-faster)
 - [How do I produce faster?](#how-do-i-produce-faster)
+- [I'm seeing lots of consumer heartbeat errors, and group rebalancing. What's up?](#im-seeing-lots-of-consumer-heartbeat-errors-and-group-rebalancing-whats-up)
 - [How does Kafunk handle failures?](#how-does-kafunk-handle-failures)
 
-#### What is error_code X?
+### What is error_code X?
 
 [Kafka Error Codes](https://cwiki.apache.org/confluence/display/KAFKA/A+Guide+To+The+Kafka+Protocol#AGuideToTheKafkaProtocol-ErrorCodes)
 
-#### What is `offsets_not_available_at_group_coordinator`?
+### What is `offsets_not_available_at_group_coordinator`?
 
 The error event `offsets_not_available_at_group_coordinator` indicates that the Kafka broker responsible for storing a consumer's offsets, doesn't have offsets for some or all of the partitions for a given topic, consumer group combination. This can happen if the consumer's [autoOffsetReset](https://jet.github.io/kafunk/reference/kafunk-consumerconfig.html) strategy is set to [AutoOffsetReset.Halt](https://jet.github.io/kafunk/reference/kafunk-autooffsetreset.html) or [AutoOffsetReset.TryStartFromCommittedOffsets](https://jet.github.io/kafunk/reference/kafunk-autooffsetreset.html) and a) the consumer is running for the first time or b) the consumer hasn't committed offsets for longer than the offset retention period.
 
@@ -18,7 +19,7 @@ In either case, the consumer should be pointed to offsets explicitly using eithe
 
 Additionally for scenario b), if it is possible that a consumer is offline for longer than the offset retention period, then the offset retention period can be extended, either by updating the server side configuration `offsets.retention.minutes` or overriding via [ConsumerConfig.offsetRetentionTime](https://jet.github.io/kafunk/reference/kafunk-consumerconfig.html).
 
-#### How do I prevent data loss?
+### How do I prevent data loss?
 
 By default, Kafunk is configured to either prevent data loss or to fail fast in case a potential loss of data has been detected. The applicable Kafunk configuration points are:
 
@@ -36,7 +37,7 @@ The applicable [server side configuration](https://kafka.apache.org/documentatio
   - `unclean.leader.election.enable`
   - `log.retention.*`
 
-#### How should I configure Kafunk to run across a WAN?
+### How should I configure Kafunk to run across a WAN?
 
 Increased latencies across a WAN connection can warrant larger TCP window sizes. The applicable configuration points are:
 
@@ -52,17 +53,40 @@ The following consumer and producer configuration points are also applicable:
 Note that the tradeoff being made is that of throughput versus latency. For some rules of thumb on tuning the TCP window with respect to network latency, look [here](https://www.dynatrace.com/blog/understanding-application-performance-network-part-tcp-window-size/).
 
 
-#### How do I consume faster?
+### How do I consume faster?
 
 See *How should I configure Kafunk to run across a WAN?*
 
 
-#### How do I produce faster?
+### How do I produce faster?
 
 See *How should I configure Kafunk to run across a WAN?*
 
 
-#### How does Kafunk handle failures?
+### I'm seeing lots of consumer heartbeat errors, and group rebalancing. What's up?
+
+Symptoms:
+
+- Slow or stalled consumer progress.
+- Event logs:
+  - `heartbeat_error`
+  - `rejoining_group`
+  - `join_group_error`
+  - `sync_group_error`
+- Kafka error codes:
+  - 22 - IllegalGenerationCode
+  - 25 - UnknownMemberIdCode
+  - 27 - RebalanceInProgressCode
+
+Possible causes:
+
+- Restarting consumers: if consumers are frequently restarting due to errors, they will attempt to rejoin the consumer group and this will cause frequent rebalancing which can prevent the consumer from making progress.
+- Low session timeout: if [ConsumerConfig.sessionTimeout](https://jet.github.io/kafunk/reference/kafunk-consumerconfig.html) is too low, consumers may have insufficient time to join the consumer group and synchronize before a rebalance is initiated. Related to this is [ConsumerConfig.fetchMaxBytes](https://jet.github.io/kafunk/reference/kafunk-consumerconfig.html) which if set very high can slow the rate at which a group coordinator, which is also a leader for a partition, acknowledges heartbeats. As a result, it can initiate a rebalance. Increasing [ConsumerConfig.sessionTimeout](https://jet.github.io/kafunk/reference/kafunk-consumerconfig.html) often times fixes the issue.
+
+
+
+
+### How does Kafunk handle failures?
 
 In general, Kafunk handles failed operations by retrying using [RetryPolicy](http://jet.github.io/kafunk/reference/kafunk-retrypolicymodule.html). If all retry attempts have failed, Kafunk will throw an exception. Users of Kafunk shouldn't have to retry Kafunk operations; instead, tune the retry policies to suit your needs.
 
