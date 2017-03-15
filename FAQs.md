@@ -1,5 +1,6 @@
 - [What is error_code X?](#what-is-error_code-x)
 - [What is `offsets_not_available_at_group_coordinator`?](#what-is-offsets_not_available_at_group_coordinator)
+- [What is `MessageTooBigException`?](#what-is-messagetoobigexception)
 - [How do I prevent data loss?](#how-do-i-prevent-data-loss)
 - [How should I configure Kafunk to run across a WAN?](#how-should-i-configure-kafunk-to-run-across-a-wan)
 - [How do I consume faster?](#how-do-i-consume-faster)
@@ -18,6 +19,11 @@ The error event `offsets_not_available_at_group_coordinator` indicates that the 
 In either case, the consumer should be pointed to offsets explicitly using either [Consumer.commitOffsets](https://jet.github.io/kafunk/reference/kafunk-consumermodule.html) or [Consumer.commitOffsetsToTime](https://jet.github.io/kafunk/reference/kafunk-consumermodule.html) or the consumer should use [AutoOffsetReset.StartFromTime](https://jet.github.io/kafunk/reference/kafunk-autooffsetreset.html). Note that with the latter, there is potential of message loss.
 
 Additionally for scenario b), if it is possible that a consumer is offline for longer than the offset retention period, then the offset retention period can be extended, either by updating the server side configuration `offsets.retention.minutes` or overriding via [ConsumerConfig.offsetRetentionTime](https://jet.github.io/kafunk/reference/kafunk-consumerconfig.html).
+
+### What is `MessageTooBigException`?
+
+Kafunk raises a `MessageTooBigException` when attempting to decode a `FetchResponse` and a message in a message set is bigger than the entire message set. This means that the message was truncated before being sent, and therefore corrupt. To fix this, make sure that [ConsumerConfig.fetchMaxBytes](https://jet.github.io/kafunk/reference/kafunk-consumerconfig.html) is greater than the size of the largest message in a topic. An applicable Kafka server configuration point is `max.message.bytes`.
+
 
 ### How do I prevent data loss?
 
