@@ -15,11 +15,15 @@
 
 ### What is `offsets_not_available_at_group_coordinator`?
 
-The event `offsets_not_available_at_group_coordinator` indicates that the Kafka broker responsible for storing a consumer's offsets - the group coordinator - doesn't have offsets for some or all of the partitions for a given topic, consumer group combination. This can happen if the consumer's [ConsumerConfig.autoOffsetReset](https://jet.github.io/kafunk/reference/kafunk-consumerconfig.html) strategy is set to [AutoOffsetReset.Halt](https://jet.github.io/kafunk/reference/kafunk-autooffsetreset.html) or [AutoOffsetReset.TryStartFromCommittedOffsets](https://jet.github.io/kafunk/reference/kafunk-autooffsetreset.html) and a) the consumer is running for the first time or b) the consumer hasn't committed offsets for longer than the offset retention period.
+The event `offsets_not_available_at_group_coordinator` indicates that the Kafka broker responsible for storing a consumer's offsets - the group coordinator - doesn't have offsets for some or all of the partitions for a given topic, consumer group combination. This can happen if the consumer's [ConsumerConfig.autoOffsetReset](https://jet.github.io/kafunk/reference/kafunk-consumerconfig.html) strategy is set to [AutoOffsetReset.Halt](https://jet.github.io/kafunk/reference/kafunk-autooffsetreset.html) or [AutoOffsetReset.TryStartFromCommittedOffsets](https://jet.github.io/kafunk/reference/kafunk-autooffsetreset.html) and one of:
 
-In either case, the consumer should be pointed to offsets explicitly using either [Consumer.commitOffsets](https://jet.github.io/kafunk/reference/kafunk-consumermodule.html) or [Consumer.commitOffsetsToTime](https://jet.github.io/kafunk/reference/kafunk-consumermodule.html) or the consumer should use [AutoOffsetReset.StartFromTime](https://jet.github.io/kafunk/reference/kafunk-autooffsetreset.html). Note that with the latter, there is potential of message loss.
+1. The consumer is running for the first time.
+2. The consumer hasn't committed offsets for longer than the offset retention period.
+3. The broker lost of the offsets.
 
-Additionally for scenario b), if it is possible that a consumer is offline for longer than the offset retention period, then the offset retention period can be extended, either by updating the server side configuration `offsets.retention.minutes` or overriding via [ConsumerConfig.offsetRetentionTime](https://jet.github.io/kafunk/reference/kafunk-consumerconfig.html).
+In any case, the consumer should be pointed to offsets explicitly using either [Consumer.commitOffsets](https://jet.github.io/kafunk/reference/kafunk-consumermodule.html) or [Consumer.commitOffsetsToTime](https://jet.github.io/kafunk/reference/kafunk-consumermodule.html) or the consumer should use [AutoOffsetReset.StartFromTime](https://jet.github.io/kafunk/reference/kafunk-autooffsetreset.html). Note that with the latter, there is potential of message loss.
+
+Additionally for scenario `2`, if it is possible that a consumer is offline for longer than the offset retention period, then the offset retention period can be extended, either by updating the server side configuration `offsets.retention.minutes` or overriding via [ConsumerConfig.offsetRetentionTime](https://jet.github.io/kafunk/reference/kafunk-consumerconfig.html).
 
 ### What is `offsets_out_of_range`?
 
