@@ -25,6 +25,9 @@ In any case, the consumer should be pointed to offsets explicitly using either [
 
 Additionally for scenario `2`, if it is possible that a consumer is offline for longer than the offset retention period, then the offset retention period can be extended, either by updating the server side configuration `offsets.retention.minutes` or overriding via [ConsumerConfig.offsetRetentionTime](https://jet.github.io/kafunk/reference/kafunk-consumerconfig.html).
 
+In scenarios `2` and `3` it might be possible to recover offsets by finding the last `committed_offsets` event in the log for the respective consumer, and extracting the offsets indicated.
+
+
 ### What is `offsets_out_of_range`?
 
 The event `offsets_out_of_range` indicates that the offsets requested in a `FetchRequest` aren't available. This can happen in the following scenarios:
