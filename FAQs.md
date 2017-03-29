@@ -6,7 +6,7 @@
 - [How should I configure Kafunk to run across a WAN?](#how-should-i-configure-kafunk-to-run-across-a-wan)
 - [How do I consume faster?](#how-do-i-consume-faster)
 - [How do I produce faster?](#how-do-i-produce-faster)
-- [Should I use `Consumer.stream` or `Consumer.consume`](#should-i-use-consumer-stream-or-consumer-consume)
+- [Should I use `Consumer.stream` or `Consumer.consume`?](#should-i-use-consumerstream-or-consumerconsume)
 - [I'm seeing lots of consumer heartbeat errors, and group rebalancing. What's up?](#im-seeing-lots-of-consumer-heartbeat-errors-and-group-rebalancing-whats-up)
 - [How does Kafunk handle failures?](#how-does-kafunk-handle-failures)
 
