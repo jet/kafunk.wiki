@@ -98,6 +98,8 @@ See *How should I configure Kafunk to run across a WAN?*
 
 Both `Consumer.stream` and `Consumer.consume` are implemented using `Consumer.generations`, but they differ in terms of delegation of control. `Consumer.consume` takes a function which is then called for every received message set, in parallel across partitions, but sequentially within a partition. The messages sets are *pushed* to the provided function. `Consumer.stream` returns an async sequence which must be *pulled*. Before being iterated however, this async sequence can be transformed, allowing for [data-driven parallelism](http://fsprojects.github.io/FSharp.Control.AsyncSeq/library/AsyncSeqExamples.html#Group-By).
 
+As a rule of thumb, use `Consumer.stream` only if you need fine grained control over parallelism, or if you're explicitly defining a streaming workflow. In all other cases, prefer to use `Consumer.consume` or its variants.
+
 
 ### I'm seeing lots of consumer heartbeat errors, and group rebalancing. What's up?
 
