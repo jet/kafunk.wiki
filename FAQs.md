@@ -6,6 +6,7 @@
 - [How should I configure Kafunk to run across a WAN?](#how-should-i-configure-kafunk-to-run-across-a-wan)
 - [How do I consume faster?](#how-do-i-consume-faster)
 - [How do I produce faster?](#how-do-i-produce-faster)
+- [Should I use `Consumer.stream` or `Consumer.consume`](#should-i-use-consumer-stream-or-consumer-consume)
 - [I'm seeing lots of consumer heartbeat errors, and group rebalancing. What's up?](#im-seeing-lots-of-consumer-heartbeat-errors-and-group-rebalancing-whats-up)
 - [How does Kafunk handle failures?](#how-does-kafunk-handle-failures)
 
@@ -91,6 +92,11 @@ See *How should I configure Kafunk to run across a WAN?*
 ### How do I produce faster?
 
 See *How should I configure Kafunk to run across a WAN?*
+
+
+#### Should I use `Consumer.stream` or `Consumer.consume`?
+
+Both `Consumer.stream` and `Consumer.consume` are implemented using `Consumer.generations`, but they differ in terms of delegation of control. `Consumer.consume` takes a function which is then called for every received message set, in parallel across partitions, but sequentially within a partition. The messages sets are *pushed* to the provided function. `Consumer.stream` returns an async sequence which must be *pulled*. Before being iterated however, this async sequence can be transformed, allowing for [data-driven parallelism](http://fsprojects.github.io/FSharp.Control.AsyncSeq/library/AsyncSeqExamples.html#Group-By).
 
 
 ### I'm seeing lots of consumer heartbeat errors, and group rebalancing. What's up?
