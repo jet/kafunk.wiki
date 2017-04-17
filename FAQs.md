@@ -33,6 +33,7 @@ In scenarios `2` and `3` it might be possible to recover offsets by finding the 
 
 The event `offsets_out_of_range` indicates that the offsets requested in a `FetchRequest` aren't available. This can happen in the following scenarios:
 
+- The consumer is running for the first time and doesn't have an automatic `autoOffsetReset` value. `Consumer.commitOffsets` should be called to explicitly initialize a consumer to an offset.
 - The consumer was assigned to invalid offsets, using `Consumer.commitOffsets`, for example. This is simply user error. Valid offsets for a topic can be discovered using the [Offsets](https://jet.github.io/kafunk/reference/kafunk-offsets.html) module.
 - The consumer fell behind the topic retention window. This can happen if the consumer was offline for a period of time, or the consumer is unable to keep up with the pace of retention even when online. In this case, messages have been lost. Action must be taken to ensure the consumer can keep up with both the producers and the retention window.
 - A lagging broker became the leader for a partition, and it didn't have an offset that the prior leader had. This is the opposite of the previous scenario in that the consumer is *ahead* of where the broker is rather than behind. Note that simply having the consumer reset from an earlier available offset will not prevent message loss because the desired offset will be overwritten by a different message than what was there prior to the new broker becoming leader.
