@@ -9,6 +9,7 @@
 - [Should I use `Consumer.stream` or `Consumer.consume`?](#should-i-use-consumerstream-or-consumerconsume)
 - [I'm seeing lots of consumer heartbeat errors, and group rebalancing. What's up?](#im-seeing-lots-of-consumer-heartbeat-errors-and-group-rebalancing-whats-up)
 - [How does Kafunk handle failures?](#how-does-kafunk-handle-failures)
+- [How does logging work?](#how-does-logging-work)
 
 ### What is error_code X?
 
@@ -143,6 +144,9 @@ A Kafunk consumer handles consumer group failures by rejoining the group. The ap
   - [ConsumerConfig.sessionTimeout](https://jet.github.io/kafunk/reference/kafunk-consumerconfig.html) controls the time window during which a consumer must send heartbeats to the group coordinator, and where failure to do so results in a group rebalance.
   - [ConsumerConfig.heartbeatFrequency](https://jet.github.io/kafunk/reference/kafunk-consumerconfig.html) controls the number of times heartbeats are sent during `sessionTimeout`.
 
+### How does logging work?
+
+Kafunk publishes all logging events to `Log.Event`. By default, log events are written to `STDOUT` at the `INFO` level. This may be disabled by disposing `Log.ConsolePrinterSubscription`. The default log level is `INFO` and may be adjusted by mutating the field `Log.MinLevel`. You may add your own logger by simply subscribing to `Log.Event`. **This area will soon undergo changes as tracked [here](https://github.com/jet/kafunk/issues/96)**.
 
 
 
