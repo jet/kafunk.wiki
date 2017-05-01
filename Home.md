@@ -1,1 +1,1 @@
-Welcome to the kafunk wiki!
+- [FAQs](FAQs)
