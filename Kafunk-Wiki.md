@@ -1,0 +1,5 @@
+- [Homepage](https://jet.github.io/kafunk/)
+  - [API](https://jet.github.io/kafunk/reference/index.html)
+  - [Consuming](https://jet.github.io/kafunk/consuming.html)
+  - [Producing](https://jet.github.io/kafunk/producing.html)
+- [FAQs](FAQs)
