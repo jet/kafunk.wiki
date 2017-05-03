@@ -128,7 +128,9 @@ Possible causes:
 
 ### How does Kafunk handle failures?
 
-In general, Kafunk handles failed operations by retrying using [RetryPolicy](http://jet.github.io/kafunk/reference/kafunk-retrypolicymodule.html). If all retry attempts have failed, Kafunk will throw an exception. Users of Kafunk shouldn't have to retry Kafunk operations; instead, tune the retry policies to suit your needs.
+In general, Kafunk handles failed operations by retrying using [RetryPolicy](http://jet.github.io/kafunk/reference/kafunk-retrypolicymodule.html). If all retry attempts have failed, Kafunk will throw an exception. Users of Kafunk shouldn't have to retry Kafunk operations; instead, tune the retry policies to suit your needs. 
+
+> Note that even though you can tune the retry policy to retry indefinitely consider letting it crash instead to allow other environmental factors to take effect. Take for example the retry policy for a TCP connection to an individual broker. It might make sense to retry an operation on that connection once or twice, but beyond that, you're better off rediscovering the state of the cluster and attempting the operation with the new state taken into account. The broker may no longer be active, in which case retrying the operation is pointless. Likewise, you may try connecting to the configured list of bootstrap hosts several times, but its possible that the host name has changed entirely, in which case its better to restart the entire application and pick up new configuration. As such, tune the retry policies with respect to your particular environment. Retry policies are effective for transient errors, allowing you to continue operation without incurring a costly application restart. However, they aren't a complete fault tolerance solution for your entire service.
 
 The applicable configuration points are:
 
