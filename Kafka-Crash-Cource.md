@@ -1,6 +1,4 @@
-Kafka is a messaging system, where `messages` belong to `partitions` within `topics`, and are stored by `brokers`.
-
-`Topics` are organized into `partitions`, where each `partition` contains a sequence of `messages` ordered by a numeric `offset`:
+Kafka is a messaging system, where `messages` belong to `partitions` within `topics`, and are stored by `brokers`. `Topics` are organized into `partitions`, where each `partition` contains a sequence of `messages` ordered by a numeric `offset` as follows:
 
 `Topic A`
 
