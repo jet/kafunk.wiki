@@ -30,8 +30,11 @@ Kafka is a messaging system, where `messages` belong to `partitions` within `top
 
 - **Broker**: a Kafka server node.
 - **Leader**: a selected `broker`, which receives produced `messages` and returns fetched `messages` for a `partition` of a `topic`.
+- **Replica**: a `broker` which contains a copy of `messages` in a `partition`. The `leader` is a replica, but there may also be non-leader replicas.
+- **ISR**: in-sync replicas - a set of `replicas` which are in-sync with each other.
 - **Client**: a Kafka client which communicates with brokers.
 - **Message**: a unit of messaging, belonging to a particular `partition` within a `topic`. Messages are stored by `brokers`.
+- **MessageSet**: a collection of contiguous messages. Messages are produced and consumed in messages sets as an optimization.
 - **Topic**: a named collection of `messages`, allocated across a number of `partitions`.
 - **Offset**: a numeric position of a `message` within a `partition` of a `topic`.
 - **Partition**: a sequence of `messages` ordered by `offset`.
