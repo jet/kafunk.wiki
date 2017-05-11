@@ -29,6 +29,7 @@ Kafka is a messaging system, where `messages` belong to `partitions` within `top
 ## Glossary
 
 - **Broker**: a Kafka server node.
+- **Cluster**: a collection of `brokers` which operate in unison to provide redundancy and load-balancing for a set of `topics`.
 - **Leader**: a selected `broker`, which receives produced `messages` and returns fetched `messages` for a `partition` of a `topic`.
 - **Replica**: a `broker` which contains a copy of `messages` in a `partition`. The `leader` is a replica, but there may also be non-leader replicas.
 - **ISR**: in-sync replicas - a set of `replicas` which are in-sync with each other.
