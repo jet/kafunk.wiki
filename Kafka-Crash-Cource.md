@@ -1,5 +1,40 @@
 Kafka is a messaging system, where messages are belong to `partitions` within `topics`, and are stored by `brokers`.
 
+
+Topics are organized into partitions, where each partition contains a sequence of messages ordered by a numeric offset:
+
+`Topic A`
+
+| p1  | p2  | ... |  pN  |
+| ----|-----|-----|------|
+|  1  |  1  |     |  1   |
+|  2  |  2  |     |  2   |
+|  3  |     |     |  3   |
+
+`Topic B`
+
+| p1  | p2  | ... |  pM  |
+| ----|-----|-----|------|
+|  1  |  1  |     |  1   |
+|  2  |  2  |     |      |
+|     |  3  |     |      |
+
+
+Partitions are allocated to brokers with a configurable replication factor:
+
+| Broker | Partitions                      |
+|--------|---------------------------------|
+|    1   | (Topic A,p1), (Topic A,p3), ... |
+|    2   | (Topic B,p2), (Topic A,p2), ... |
+|    3   | (Topic B,p1), (Topic B,p3), ... |
+
+
+
+
+
+
+
+
 ## Glossary
 
 - **Broker**: a Kafka server node.
