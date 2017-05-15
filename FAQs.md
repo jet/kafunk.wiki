@@ -17,15 +17,17 @@
 
 ### What is `offsets_not_available_at_group_coordinator`?
 
-The event `offsets_not_available_at_group_coordinator` indicates that the Kafka broker responsible for storing a consumer's offsets - the group coordinator - doesn't have offsets for some or all of the partitions for a given topic, consumer group combination. This can happen if the consumer's [ConsumerConfig.autoOffsetReset](https://jet.github.io/kafunk/reference/kafunk-consumerconfig.html) strategy is set to [AutoOffsetReset.Halt](https://jet.github.io/kafunk/reference/kafunk-autooffsetreset.html) or [AutoOffsetReset.TryStartFromCommittedOffsets](https://jet.github.io/kafunk/reference/kafunk-autooffsetreset.html) and one of:
+The event `offsets_not_available_at_group_coordinator` indicates that the Kafka broker responsible for storing a consumer's offsets - the group coordinator - doesn't have offsets for some or all of the partitions for a given topic, consumer group combination. This can happen if the consumer's [ConsumerConfig.autoOffsetReset](https://jet.github.io/kafunk/reference/kafunk-consumerconfig.html) strategy is set to [AutoOffsetReset.Halt](https://jet.github.io/kafunk/reference/kafunk-autooffsetreset.html) or [AutoOffsetReset.TryStartFromCommittedOffsets](https://jet.github.io/kafunk/reference/kafunk-autooffsetreset.html) and one of is true:
 
 1. The consumer is running for the first time.
 2. The consumer hasn't committed offsets for longer than the offset retention period.
 3. The broker lost of the offsets.
 
-In any case, the consumer should be pointed to offsets explicitly using either [Consumer.commitOffsets](https://jet.github.io/kafunk/reference/kafunk-consumermodule.html) or [Consumer.commitOffsetsToTime](https://jet.github.io/kafunk/reference/kafunk-consumermodule.html) or the consumer should use [AutoOffsetReset.StartFromTime](https://jet.github.io/kafunk/reference/kafunk-autooffsetreset.html). Note that with the latter, there is potential of message loss.
+In any case, the consumer should be pointed to offsets explicitly using either [Consumer.commitOffsets](https://jet.github.io/kafunk/reference/kafunk-consumermodule.html) or [Consumer.commitOffsetsToTime](https://jet.github.io/kafunk/reference/kafunk-consumermodule.html) or the consumer should use [AutoOffsetReset.StartFromTime](https://jet.github.io/kafunk/reference/kafunk-autooffsetreset.html). Note that with the latter, there is potential of [message loss](#how-do-i-prevent-data-loss).
 
 Additionally for scenario `2`, if it is possible that a consumer is offline for longer than the offset retention period, then the offset retention period can be extended, either by updating the server side configuration `offsets.retention.minutes` or overriding via [ConsumerConfig.offsetRetentionTime](https://jet.github.io/kafunk/reference/kafunk-consumerconfig.html).
+
+If you're consuming with periodic offset commits (with `Consumer.consumePeriodicCommit`, or otherwise) then Kafunk will commit offsets periodically even if no new messages are received. However, it will only commit offsets that exist. Therefore, if offsets are missing, they must be committed explicitly as described above.
 
 In scenarios `2` and `3` it might be possible to recover offsets by finding the last `committed_offsets` event in the log for the respective consumer, and extracting the offsets indicated.
 
