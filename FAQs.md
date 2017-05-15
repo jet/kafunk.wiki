@@ -25,12 +25,9 @@ The event `offsets_not_available_at_group_coordinator` indicates that the Kafka 
 
 In any case, the consumer should be pointed to offsets explicitly using either [Consumer.commitOffsets](https://jet.github.io/kafunk/reference/kafunk-consumermodule.html) or [Consumer.commitOffsetsToTime](https://jet.github.io/kafunk/reference/kafunk-consumermodule.html) or the consumer should use [AutoOffsetReset.StartFromTime](https://jet.github.io/kafunk/reference/kafunk-autooffsetreset.html). Note that with the latter, there is potential of [message loss](#how-do-i-prevent-data-loss).
 
-Additionally for scenario `2`, if it is possible that a consumer is offline for longer than the offset retention period, then the offset retention period can be extended, either by updating the server side configuration `offsets.retention.minutes` or overriding via [ConsumerConfig.offsetRetentionTime](https://jet.github.io/kafunk/reference/kafunk-consumerconfig.html).
+Scenario `2` can happen if the consumer goes offline for longer than the offset retention period - since the consumer is offline, offsets aren't being committed and eventually get deleted by the broker. The offset retention period can be extended, either by updating the server side configuration `offsets.retention.minutes`, or on the client side by overriding [ConsumerConfig.offsetRetentionTime](https://jet.github.io/kafunk/reference/kafunk-consumerconfig.html). If consuming with periodic offset commits (with `Consumer.consumePeriodicCommit`, or otherwise) then Kafunk will commit offsets periodically even if no new messages are received. However, it will only commit offsets that exist. Therefore, if offsets are missing, they must be committed explicitly as described above.
 
-If you're consuming with periodic offset commits (with `Consumer.consumePeriodicCommit`, or otherwise) then Kafunk will commit offsets periodically even if no new messages are received. However, it will only commit offsets that exist. Therefore, if offsets are missing, they must be committed explicitly as described above.
-
-In scenarios `2` and `3` it might be possible to recover offsets by finding the last `committed_offsets` event in the log for the respective consumer, and extracting the offsets indicated.
-
+Scenario `3` shouldn't happen in theory, however there have been incidents in practice.
 
 ### What is `offsets_out_of_range`?
 
