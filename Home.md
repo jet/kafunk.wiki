@@ -3,3 +3,4 @@
   - [Consuming](https://jet.github.io/kafunk/consuming.html)
   - [Producing](https://jet.github.io/kafunk/producing.html)
 - [FAQs](FAQs)
+- [Kafka Crash Cource](Kafka-Crash-Cource)
