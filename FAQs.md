@@ -10,7 +10,7 @@
 - [I'm seeing lots of consumer heartbeat errors, and group rebalancing. What's up?](#im-seeing-lots-of-consumer-heartbeat-errors-and-group-rebalancing-whats-up)
 - [How does Kafunk handle failures?](#how-does-kafunk-handle-failures)
 - [How does logging work?](#how-does-logging-work)
-- [How do I monitor lag/progress?](#how-do-i-monitor-lag-progress)
+- [How do I monitor consumer lag/progress?](#how-do-i-monitor-consumer-lagprogress)
 
 ### What is error_code X?
 
