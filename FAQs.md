@@ -10,6 +10,7 @@
 - [I'm seeing lots of consumer heartbeat errors, and group rebalancing. What's up?](#im-seeing-lots-of-consumer-heartbeat-errors-and-group-rebalancing-whats-up)
 - [How does Kafunk handle failures?](#how-does-kafunk-handle-failures)
 - [How does logging work?](#how-does-logging-work)
+- [How do I monitor lag/progress?](#how-do-i-monitor-lag-progress)
 
 ### What is error_code X?
 
@@ -150,6 +151,9 @@ A Kafunk consumer handles consumer group failures by rejoining the group. The ap
 
 Kafunk publishes all logging events to `Log.Event`. By default, log events are written to `STDOUT` at the `INFO` level. This may be disabled by disposing `Log.ConsolePrinterSubscription`. The default log level is `INFO` and may be adjusted by mutating the field `Log.MinLevel`. You may add your own logger by simply subscribing to `Log.Event`. **This area will soon undergo changes as tracked [here](https://github.com/jet/kafunk/issues/96)**.
 
+### How do I monitor consumer lag/progress?
+
+You may use existing tools for monitoring Kafka progress. However, you may also monitor consumer progress directly using the Kafka API. The [ConsumerInfo.progress](https://jet.github.io/kafunk/reference/kafunk-consumerinfomodule.html) function takes a connection, a group id, a topic and an option set of partitions and returns an [CosumerProgressInfo](https://jet.github.io/kafunk/reference/kafunk-consumerprogressinfo.html) object representing the progress of the consumer in the topic. Take a look at the [ConsumerProgress](https://github.com/jet/kafunk/blob/master/tests/kafunk.Tests/ConsumerProgress.fsx) script for an example.
 
 
 
