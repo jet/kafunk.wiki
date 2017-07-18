@@ -123,8 +123,7 @@ Dependencies: `Resource`, `Kafunk.Group`, `Kafunk.Conn`
 | `commit_offset_exception` | An attempt to commit consumer offsets raised an exception. |
 | `fetch_offset_errors` | An attempt to fetch consumer offsets returned errors. |
 | `offsets_not_available_at_group_coordinator` | Consumer offsets were not available at the group coordinator. This means that the consumer is running for the first time, or offsets were deleted per the offset retention policy. |
-| `fetch_response_indicated_stale_metadata` | 
-A fetch response indicated the consumer's cluster metadata is stale. To be followed by a metadata refresh. |
+| `fetch_response_indicated_stale_metadata` | A fetch response indicated the consumer's cluster metadata is stale. To be followed by a metadata refresh. |
 | `fetch_exception` | An attempt to fetch messages raised an exception. |
 | `offsets_out_of_range` | Offsets requested in a fetch were out of range. This is most often due to messages being deleted per the retention policy. |
 | `stopping_consumer` | The consumer is being stopped as per the configured `AutoOffsetReset` in response to `offsets_out_of_range`. |
