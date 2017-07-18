@@ -154,7 +154,7 @@ Kafunk publishes all logging events to `Log.Event`. By default, log events are w
 
 ### What does this Kafunk log message mean?
 
-See: [Events](https://github.com/jet/kafunk/wiki/Events).
+See: [Events](https://github.com/jet/kafunk/wiki/Events)
 
 ### How do I monitor consumer lag/progress?
 
