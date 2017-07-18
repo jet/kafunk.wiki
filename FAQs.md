@@ -10,6 +10,7 @@
 - [I'm seeing lots of consumer heartbeat errors, and group rebalancing. What's up?](#im-seeing-lots-of-consumer-heartbeat-errors-and-group-rebalancing-whats-up)
 - [How does Kafunk handle failures?](#how-does-kafunk-handle-failures)
 - [How does logging work?](#how-does-logging-work)
+- [What does this Kafunk log message mean?](#what-does-this-kafunk-log-message-mean)
 - [How do I monitor consumer lag/progress?](#how-do-i-monitor-consumer-lagprogress)
 
 ### What is error_code X?
@@ -150,6 +151,10 @@ A Kafunk consumer handles consumer group failures by rejoining the group. The ap
 ### How does logging work?
 
 Kafunk publishes all logging events to `Log.Event`. By default, log events are written to `STDOUT` at the `INFO` level. This may be disabled by disposing `Log.ConsolePrinterSubscription`. The default log level is `INFO` and may be adjusted by mutating the field `Log.MinLevel`. You may add your own logger by simply subscribing to `Log.Event`. **This area will soon undergo changes as tracked [here](https://github.com/jet/kafunk/issues/96)**.
+
+### What does this Kafunk log message mean?
+
+See: [Events](https://github.com/jet/kafunk/wiki/Events).
 
 ### How do I monitor consumer lag/progress?
 
