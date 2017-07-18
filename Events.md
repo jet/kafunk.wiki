@@ -20,7 +20,7 @@ Dependencies: `Resource`
 | `response_decode_exception` | An attempt to decode a TCP frame raised an exception. |
 | `clash_of_the_sessions` | A correlation id of a response did not match a pending request. |
 | `restarting_receive_loop` | The TCP receive loop is being restarted after the connection has been re-established. |
-| `receive_loop_faiure` | An exception was raised in attempting to receive from a TCP connection` |
+| `receive_loop_faiure` | An exception was raised in attempting to receive from a TCP connection. This should be followed by a recovery of the TCP connection, per retry policy. |
 
 
 ## Kafunk.Chan
