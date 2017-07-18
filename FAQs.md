@@ -122,6 +122,7 @@ Symptoms:
 Possible causes:
 
 - Restarting consumers: if consumers are frequently restarting due to errors, they will attempt to rejoin the consumer group and this will cause frequent rebalancing which can prevent the consumer from making progress.
+- Under-resourced consumers: if the consumer instances have insufficient machine resources (CPU, memory, network) then they may take too long to connect or join a group, resulting in group instability.
 - Low session timeout: if [ConsumerConfig.sessionTimeout](https://jet.github.io/kafunk/reference/kafunk-consumerconfig.html) is too low, consumers may have insufficient time to join the consumer group and synchronize before a rebalance is initiated. Related to this is [ConsumerConfig.fetchMaxBytes](https://jet.github.io/kafunk/reference/kafunk-consumerconfig.html) which if set very high can slow the rate at which a group coordinator, which is also a leader for a partition, acknowledges heartbeats. As a result, it can initiate a rebalance. Increasing [ConsumerConfig.sessionTimeout](https://jet.github.io/kafunk/reference/kafunk-consumerconfig.html) often times fixes the issue.
 
 
