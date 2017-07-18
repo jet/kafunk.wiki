@@ -84,4 +84,29 @@ Dependencies: `Resource`, `Kafunk.Conn`
 | `closing_producer` | A produce is being closed due to a recoverable failure. It will be restarted, depending on retry policy. |
 | `producer_initialized` | A producer has been initialized. |
 
+## Kafunk.Group
+
+This module implements the Kafka group protocol, used most notable by consumer groups.
+
+Dependencies: `Resource`, `Kafunk.Conn`
+
+| Event                       | Description
+|-----------------------------|------------|
+| `leaving_group_to_rejoin` | Leaving a group, to be followed by a re-join. |
+| `leaving_group` | Leaving a group, not to be followed by a re-join. |
+| `group_leave_error` | An error code was returned in response to a request to leave a group. |
+| `starting_heartbeat_process` | A group heartbeat process is starting. |
+| `leaving_group_on_connection_close` | Leaving a group due to the connection being closed. |
+| `heartbeat_error` | An error code was returned in response to a heartbeat request. |
+| `heartbeat_exception` | An exception was raised during a heartbeat request. |
+| `joining_group` | Joining a group for the first time. |
+| `rejoining_group` | Re-joining a group. |
+| `resetting_member_id` | Resetting the member id of the instance because the group no longer accepts it. Will be followed by `joining_group`. |
+| `joined_group_as_leader` | The member joined the group and was elected the group leader. |
+| `sync_group_error` | An error occurred in attempting the SyncGroup request. |
+| `joined_group_as_follower` | The member joined the group as a followed. |
+| `join_group_error` | An attempt to join a group returned an error code. |
+
+
+
 
