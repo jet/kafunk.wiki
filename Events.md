@@ -108,5 +108,35 @@ Dependencies: `Resource`, `Kafunk.Conn`
 | `join_group_error` | An attempt to join a group returned an error code. |
 
 
+## Kafunk.Consumer
+
+This module implements a high-level consumer of a Kafka topic.
+
+Dependencies: `Resource`, `Kafunk.Group`, `Kafunk.Conn`
+
+| Event                       | Description
+|-----------------------------|------------|
+| `leader_determined_member_assignments` | Partition assignments determined by the group leader were received by the consumer instance. |
+| `offset_committ_failed` | An attempt to commit consumer offsets has failed. |
+| `commit_offset_errors` | An attempt to commit consumer offsets returned an error code. |
+| `committed_offsets` | Consumer offsets were committed successfully. |
+| `commit_offset_exception` | An attempt to commit consumer offsets raised an exception. |
+| `fetch_offset_errors` | An attempt to fetch consumer offsets returned errors. |
+| `offsets_not_available_at_group_coordinator` | Consumer offsets were not available at the group coordinator. This means that the consumer is running for the first time, or offsets were deleted per the offset retention policy. |
+| `fetch_response_indicated_stale_metadata` | 
+A fetch response indicated the consumer's cluster metadata is stale. To be followed by a metadata refresh. |
+| `fetch_exception` | An attempt to fetch messages raised an exception. |
+| `offsets_out_of_range` | Offsets requested in a fetch were out of range. This is most often due to messages being deleted per the retention policy. |
+| `stopping_consumer` | The consumer is being stopped as per the configured `AutoOffsetReset` in response to `offsets_out_of_range`. |
+| `resuming_fetch_from_committed_offsets` | Resuming the consume process from the last committed offsets. |
+| `resuming_fetch_from_reset_offsets` | Resuming the consumer process from offsets resulting from a reset per `AutoOffsetReset`. |
+| `cancelling_fetch_process` | The fetch process is stopping. To be followed by a restart. |
+| `starting_fetch_process` | The fetch process is starting. |
+| `fetch_process_stopping` | The fetch process is stopping. To be followed by a restart. |
+| `fetch_process_errored` | The fetch process raised an exception. |
+| `consumer_group_assignment_received` | The consumer instance received partition assignments. |
+| `no_partitions_assigned` | Indicates that no partitions were assigned to this consumer instance. Most likely due to there being more consumer instances than partitions. |
+| `fetched_initial_offsets` | Starting offsets for a consumer have been fetched. | 
+
 
 
