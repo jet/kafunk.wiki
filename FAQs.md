@@ -12,6 +12,7 @@
 - [How does logging work?](#how-does-logging-work)
 - [What does this Kafunk log message mean?](#what-does-this-kafunk-log-message-mean)
 - [How do I monitor consumer lag/progress?](#how-do-i-monitor-consumer-lagprogress)
+- [Why is my consumer stalling?](#why-is-my-consumer-stalling)
 
 ### What is error_code X?
 
@@ -161,5 +162,7 @@ See: [Events](https://github.com/jet/kafunk/wiki/Events)
 
 You may use existing tools for monitoring Kafka progress. However, you may also monitor consumer progress directly using the Kafka API. The [ConsumerInfo.progress](https://jet.github.io/kafunk/reference/kafunk-consumerinfomodule.html) function takes a connection, a group id, a topic and an option set of partitions and returns an [CosumerProgressInfo](https://jet.github.io/kafunk/reference/kafunk-consumerprogressinfo.html) object representing the progress of the consumer in the topic. Take a look at the [ConsumerProgress](https://github.com/jet/kafunk/blob/master/tests/kafunk.Tests/ConsumerProgress.fsx) script for an example.
 
+### Why is my consumer stalling?
 
+A common reason for a consumer completely stalling is the consumer provided handler function never completing. Since the consumer processes messages sequentially across partitions, subsequent message sets won't be fetched and processed if a handler stalls. To verify this, place a timeout on the consumer provided handler function. See [Async.timeoutOption](https://github.com/jet/kafunk/blob/be6c7236ee0e9e3ce68a02a6557d11efcd60af69/src/kafunk/Utility/Async.fs#L364) for an example.
 
