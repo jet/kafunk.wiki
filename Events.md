@@ -4,9 +4,9 @@ This page describes events logged by Kafunk, organized by the source module.
 
 This module is responsible for providing fault-tolerance for operations on resources, such as sockets, cluster views, etc.
 
-| Module      | Event                       | Description
-| ------------|-----------------------------|------------|
-| Resource | `recovery_failed` | The attempt to recover a resource has failed. |
+| Event                       | Description
+|-----------------------------|------------|
+| `recovery_failed` | The attempt to recover a resource has failed. |
 
 ## Kafunk.TcpSession
 
@@ -14,13 +14,13 @@ This module is responsible for creating a request-reply session atop TCP.
 
 Dependencies: `Resource`
 
-| Module      | Event                       | Description
-| ------------|-----------------------------|------------|
-| Kafunk.TcpSession | `received_response_was_already_cancelled` | A response was received to a request that was already cancelled due to time out. |
-| Kafunk.TcpSession | `response_decode_exception` | An attempt to decode a TCP frame raised an exception. |
-| Kafunk.TcpSession | `clash_of_the_sessions` | A correlation id of a response did not match a pending request. |
-| Kafunk.TcpSession | `restarting_receive_loop` | The TCP receive loop is being restarted after the connection has been re-established. |
-| Kafunk.TcpSession | `receive_loop_faiure` | An exception was raised in attempting to receive from a TCP connection` |
+| Event                       | Description
+|-----------------------------|------------|
+| `received_response_was_already_cancelled` | A response was received to a request that was already cancelled due to time out. |
+| `response_decode_exception` | An attempt to decode a TCP frame raised an exception. |
+| `clash_of_the_sessions` | A correlation id of a response did not match a pending request. |
+| `restarting_receive_loop` | The TCP receive loop is being restarted after the connection has been re-established. |
+| `receive_loop_faiure` | An exception was raised in attempting to receive from a TCP connection` |
 
 
 ## Kafunk.Chan
@@ -29,17 +29,17 @@ This module is responsible for the TCP channel to individual Kafka brokers.
 
 Dependencies: `Resource`, `Kafunk.TcpSession`
 
-| Module      | Event                       | Description
-| ------------|-----------------------------|------------|
-| Kafunk.Chan | `tcp_connecting`            | A TCP connection is being established. |
-| Kafunk.Chan | `tcp_connected`             | A TCP connection has been established. |
-| Kafunk.Chan | `tcp_connection_timed_out`  | The TCP connection attempt timed out. |
-| Kafunk.Chan | `tcp_connection_failed`     | The TCP connection attempt failed. |
-| Kafunk.Chan | `recovering_tcp_connection` | Re-establishing a TCP connection after a clean close or a failure. |
-| Kafunk.Chan | `received_empty_buffer` | An empty TCP packet was sent by the remote endpoint, indicating a socket close. Depending on retry policy, will be followed by `recovering_tcp_connection`. |
-| Kafunk.Chan | `receive_failure` | An exception during an attempt to receive from a TCP connection. |
-| Kafunk.Chan | `request_timed_out` | A TCP request-reply operation timed out. |
-| Kafunk.Chan | `request_exception` | A TCP request-reply operation raised an exception. |
+| Event                       | Description
+|-----------------------------|------------|
+| `tcp_connecting`            | A TCP connection is being established. |
+| `tcp_connected`             | A TCP connection has been established. |
+| `tcp_connection_timed_out`  | The TCP connection attempt timed out. |
+| `tcp_connection_failed`     | The TCP connection attempt failed. |
+| `recovering_tcp_connection` | Re-establishing a TCP connection after a clean close or a failure. |
+| `received_empty_buffer` | An empty TCP packet was sent by the remote endpoint, indicating a socket close. Depending on retry policy, will be followed by `recovering_tcp_connection`. |
+| `receive_failure` | An exception during an attempt to receive from a TCP connection. |
+| `request_timed_out` | A TCP request-reply operation timed out. |
+| `request_exception` | A TCP request-reply operation raised an exception. |
 
 ## Kafunk.Conn
 
@@ -47,24 +47,41 @@ This module is responsible for managing TCP channels for a cluster of Kafka brok
 
 Dependencies: `Resource`, `Kafunk.Chan`
 
-| Module      | Event                       | Description
-| ------------|-----------------------------|------------|
-| Kafunk.Conn | `discovered_dns`            | DNS entries for a host name have been resolved. |
-| Kafunk.Conn | `removing_broker` | A broker channel is being removed. |
-| Kafunk.Conn | `connecting_to_bootstrap_brokers` | Establishing connection to the brokers specified in the bootstrap list. |
-| Kafunk.Conn | `received_cluster_metadata` | Received a metadata response. |
-| Kafunk.Conn | `leaderless_partition_detected` | A partition without a leader was found in cluster metadata. |
-| Kafunk.Conn | `refreshing_metadata` | Refreshing cluster metadata. |
-| Kafunk.Conn | `received_group_coordinator` | Received group coordinator response. |
-| Kafunk.Conn | `broker_request_failed` | A request on a broker channel failed. |
-| Kafunk.Conn | `broker_chan_connection_failed` | A connection attempt to a broker has failed. |
-| Kafunk.Conn | `channel_response_errored` | A response from a broker channel has a Kafka error code. |
-| Kafunk.Conn | `broker_chan_retry_limit_reached` | The retry policy for operations on a broker channel has been exceeded. |
-| Kafunk.Conn | `missing_route` | A channel to a broker was not yet established. Will be established as a result. |
-| Kafunk.Conn | `recovering_broker_chan_error` | Recovering from a broker channel operation error. |
-| Kafunk.Conn | `closing_connection` | Closing the connection. |
+| Event                       | Description
+|-----------------------------|------------|
+| `discovered_dns`            | DNS entries for a host name have been resolved. |
+| `removing_broker` | A broker channel is being removed. |
+| `connecting_to_bootstrap_brokers` | Establishing connection to the brokers specified in the bootstrap list. |
+| `received_cluster_metadata` | Received a metadata response. |
+| `leaderless_partition_detected` | A partition without a leader was found in cluster metadata. |
+| `refreshing_metadata` | Refreshing cluster metadata. |
+| `received_group_coordinator` | Received group coordinator response. |
+| `broker_request_failed` | A request on a broker channel failed. |
+| `broker_chan_connection_failed` | A connection attempt to a broker has failed. |
+| `channel_response_errored` | A response from a broker channel has a Kafka error code. |
+| `broker_chan_retry_limit_reached` | The retry policy for operations on a broker channel has been exceeded. |
+| `missing_route` | A channel to a broker was not yet established. Will be established as a result. |
+| `recovering_broker_chan_error` | Recovering from a broker channel operation error. |
+| `closing_connection` | Closing the connection. |
 
+## Kafunk.Producer
 
- 
+This module implements a high-level producer of a Kafka topic.
+
+Dependencies: `Resource`, `Kafunk.Conn`
+
+| Event                       | Description
+|-----------------------------|------------|
+| `fatal_errors` | Non-recoverable errors occurred during a produce request. |
+| `recoverable_errors` | Recoverable errors occurred during a produce request. To be followed be a metadata refresh and a retry, depending on retry policy. |
+| `transient_errors` | Transient errors occurred during a produce request. To be followed by a retry, depending on retry policy. |
+| `fetching_producer_metadata` | Fetching metadata for a topic. |
+| `discovered_topic_partitions` | Topic partition metadata was received. |
+| `produce_process_starting` | A produce process to an individual broker is starting. |
+| `produce_process_stopping` | A produce process is stopping. This typically occurs after a metadata refresh, to be followed by a restart.` |
+| `producer_broker_queue_exception` | A failure in a produce process. A new process will be restarted. |
+| `initializing_producer` | A producer is being initialized. |
+| `closing_producer` | A produce is being closed due to a recoverable failure. It will be restarted, depending on retry policy. |
+| `producer_initialized` | A producer has been initialized. |
 
 
