@@ -1,5 +1,4 @@
 Supported versions: 
-- `0.8.2`
 - `0.9.0` (Default)
 - `0.10.0`
 - `0.10.1`
