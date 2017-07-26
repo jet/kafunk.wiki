@@ -26,6 +26,7 @@ See [A Guide To The Kafka Protocol](https://cwiki.apache.org/confluence/display/
 
 - Added `Timestamp` to `Message` 
 - Added `Timestamp` to `ProduceResponse` 
+- Added `ApiVersionsRequest`
 
 ### 0.10.1
 
