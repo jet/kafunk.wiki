@@ -17,7 +17,17 @@ let conn = Kafka.conn cfg
 
 Currently, the default version is `0.9.0`. To support later broker versions, the version must be configured explicitly as above. 
 
-Broker versions `0.10.0` and above support an `ApiVersionsRequest` which returns the versions supported for each operation. This can allow the client to automatically determine the appropriate version to use. Currently, Kafunk does not do this and therefore, the version must be specified explicitly.
+Broker versions `0.10.0` and above support an `ApiVersionsRequest` which returns the versions supported for each operation. Kafunk can determine API versions automatically using this operation as follows:
+
+```fsharp
+let cfg = 
+  KafkaConfig.create (
+    host, 
+    autoApiVersions = true)
+let conn = Kafka.conn cfg
+```
+
+Note that this is only supported on versions ``0.10.0` and greater.
 
 
 ## Changes
