@@ -5,7 +5,7 @@ Supported versions:
 
 ## Configuration
 
-A Kafka server version can be specified in the connection configuration:
+A Kafka broker version can be specified in the connection configuration:
 
 ```fsharp
 let cfg = 
@@ -15,7 +15,7 @@ let cfg =
 let conn = Kafka.conn cfg
 ```
 
-Currently, the default version is `0.9.0`.
+Currently, the default version is `0.9.0`. To support later broker versions, the version must be configured explicitly as above.
 
 
 ## Changes
