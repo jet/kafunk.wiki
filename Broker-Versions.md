@@ -27,7 +27,7 @@ let cfg =
 let conn = Kafka.conn cfg
 ```
 
-Note that this is only supported on versions ``0.10.0` and greater.
+Note that this is only supported on versions `0.10.0` and greater.
 
 
 ## Changes
