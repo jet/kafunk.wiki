@@ -33,5 +33,6 @@ See [A Guide To The Kafka Protocol](https://cwiki.apache.org/confluence/display/
 - Dropped `MaxNumberOfOffsets` from `OffsetRequest`
 - `OffsetResponse` returns a single `Offset` rather than array.
 - Added `RebalanceTimeout` to `JoinGroupRequest`
+- Search offsets by `Timestamp` for messages supporting the format.
 
 
