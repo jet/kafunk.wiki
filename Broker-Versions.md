@@ -22,7 +22,8 @@ Broker versions `0.10.0` and above support an `ApiVersionsRequest` which returns
 
 ## Changes
 
-See [A Guide To The Kafka Protocol](https://cwiki.apache.org/confluence/display/KAFKA/A+Guide+To+The+Kafka+Protocol)
+See: [A Guide To The Kafka Protocol](https://cwiki.apache.org/confluence/display/KAFKA/A+Guide+To+The+Kafka+Protocol)
+See: [RELEASE NOTES](https://github.com/jet/kafunk/blob/master/RELEASE_NOTES.md)
 
 ### 0.10.0
 
