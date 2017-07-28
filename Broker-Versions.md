@@ -3,6 +3,12 @@ Supported versions:
 - `0.10.0`
 - `0.10.1`
 
+---
+
+> **NOTE:** Later broker versions work with earlier versions of the client. However, earlier versions of the client may not have support for particular features of the API. For example, client versions prior to v0.10.0 don't support Message Timestamps.
+
+---
+
 ## Configuration
 
 A Kafka broker version can be specified in the connection configuration:
