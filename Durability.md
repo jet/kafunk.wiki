@@ -13,3 +13,4 @@ The applicable [server side configuration](https://kafka.apache.org/documentatio
   - `offsets.topic.replication.factor`
   - `unclean.leader.election.enable`
   - `log.retention.*`
+  - `log.flush.*`
