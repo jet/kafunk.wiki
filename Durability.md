@@ -6,7 +6,7 @@ By default, Kafunk is configured to either prevent data loss or to fail fast in 
 
   - [ConsumerConfig.offsetRetentionTime](https://jet.github.io/kafunk/reference/kafunk-consumerconfig.html): this setting overrides the server side offset retention setting. This can be used to extend the offset retention window to allow consumers to be offline for longer periods.
   
-The applicable [server side configuration](https://kafka.apache.org/documentation/) points are:
+The applicable [server side configuration](https://kafka.apache.org/documentation/#brokerconfigs) points are:
 
   - `min.insync.replicas`
   - `offsets.retention.minutes`
