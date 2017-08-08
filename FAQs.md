@@ -96,7 +96,7 @@ As a rule of thumb, use `Consumer.stream` only if you need fine grained control 
 Symptoms:
 
 - Slow or stalled consumer progress.
-- Event logs:
+- Event (logs)[https://github.com/jet/kafunk/wiki/Events]:
   - `heartbeat_error`
   - `rejoining_group`
   - `join_group_error`
