@@ -101,6 +101,7 @@ Symptoms:
   - `rejoining_group`
   - `join_group_error`
   - `sync_group_error`
+  - `commit_offset_errors`
 - Kafka error codes:
   - 22 - IllegalGenerationCode
   - 25 - UnknownMemberIdCode
