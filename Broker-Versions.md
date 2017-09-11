@@ -5,7 +5,7 @@ Supported versions:
 
 ---
 
-> **NOTE:** Later broker versions work with earlier versions of the client. However, earlier versions of the client may not have support for particular features of the API. For example, client versions prior to v0.10.0 don't support Message Timestamps.
+> **NOTE:** Later broker versions work with earlier versions of the client. However, earlier versions of the client may not have support for particular features of the API. For example, client versions prior to v0.10.0 don't support Message Timestamps. Moreover, when using a newer broker version with an older client, the broker has to do additional work to adapt the message format.
 
 ---
 
