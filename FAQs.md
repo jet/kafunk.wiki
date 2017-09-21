@@ -32,6 +32,8 @@ Scenario `2` can happen if the consumer goes offline for longer than the offset 
 
 Scenario `3` shouldn't happen in theory, however there have been incidents in practice.
 
+See also: [Durability](https://github.com/jet/kafunk/wiki/Durability-(Avoiding-Message-Loss))
+
 ### What is `offsets_out_of_range`?
 
 The event `offsets_out_of_range` indicates that the offsets requested in a `FetchRequest` aren't available. This can happen in the following scenarios:
@@ -56,7 +58,7 @@ Kafunk raises a `MessageTooBigException` when attempting to decode a `FetchRespo
 
 ### How do I prevent data loss?
 
-See: [Durability](https://github.com/jet/kafunk/wiki/Durability)
+See: [Durability](https://github.com/jet/kafunk/wiki/Durability-(Avoiding-Message-Loss))
 
 ### How should I configure Kafunk to run across a WAN?
 
