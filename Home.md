@@ -2,7 +2,7 @@
   - [API](https://jet.github.io/kafunk/reference/index.html)
   - [Consuming](https://jet.github.io/kafunk/consuming.html)
   - [Producing](https://jet.github.io/kafunk/producing.html)
-- [Kafka Crash Cource](Kafka-Crash-Cource)
+- [Kafka Crash Course](Kafka-Crash-Course)
 - [FAQs](FAQs)
 - [Events](Events)
 - [Durability](Durability)
