@@ -42,3 +42,4 @@ Kafka is a messaging system, where `messages` belong to `partitions` within `top
 - **Retention Policy**: a policy configurable by `topic` which defines the maximum age of `messages` within a `topic`, and the maximum size of a `partition` within a `topic`. `Messages` beyond the threshold are removed.
 - **Producer**: a `client` which writes `messages` to partitions of a topic by communicating with the leading broker for that topic/partition combination.
 - **Consumer**: a `client` which fetches `messages` from `partitions` of a `topic`.
+
