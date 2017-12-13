@@ -7,4 +7,4 @@
 - [Events](Events)
 - [Durability](Durability)
 - [Broker Versions](Broker-Versions)
-
+- [Application Scenarios](Application-Scenarios)
