@@ -30,10 +30,12 @@ let handle (req:HttpReq) : Async<HttpRes> = async {
 ```
 
 ## Telemetry
-In this scenario, a service produces messages to Kafka similar to the stream processor and request-reply scenarios, however semantically, the messages are telemetry data rather than domain data. This means that publishing telemetry messages is not critical for the correct functioning of the application. Instead, it is acceptable for messages to be delivered on a [best effort](https://en.wikipedia.org/wiki/Best-effort_delivery) basis. This scenario has a few implications for how messages are published. Publishing a message should not be in the application's critical path. Instead, messages are placed into a buffer and flushed asynchronously. This means that publishing failures are decoupled from application request failures. However
+In this scenario, a service produces messages to Kafka similar to the stream processor and request-reply scenarios, however semantically, the messages are telemetry data rather than domain data. This means that publishing telemetry messages is not critical for the correct functioning of the application. Instead, it is acceptable for messages to be delivered on a [best effort](https://en.wikipedia.org/wiki/Best-effort_delivery) basis. This scenario has a few implications for how messages are published. Publishing a message should not be in the application's critical path. Instead, messages are placed into a buffer and flushed asynchronously. This means that publishing failures are decoupled from application request failures. However, it is still important to know when failures in occur in the background flush process. Moreover, buffer capacity must be controlled - it may be desirable to discard messages in case of an overflow, or to block incoming requests.
+
+Example:
 
 ```fsharp
-ler producer : BufferingProducer = ...
+let producer : BufferingProducer = ...
 
 producer
 |> BufferingProducer.errors
