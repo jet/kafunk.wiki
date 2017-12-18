@@ -6,5 +6,6 @@
 - [FAQs](FAQs)
 - [Events](Events)
 - [Durability](Durability)
+- [Fault Tolerance](https://github.com/jet/kafunk/wiki/Fault-Tolerance)
 - [Broker Versions](Broker-Versions)
 - [Application Scenarios](Application-Scenarios)
