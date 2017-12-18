@@ -2,10 +2,10 @@
   - [API](https://jet.github.io/kafunk/reference/index.html)
   - [Consuming](https://jet.github.io/kafunk/consuming.html)
   - [Producing](https://jet.github.io/kafunk/producing.html)
-- [Kafka Crash Course](Kafka-Crash-Course)
+- [Kafka Crash Course](Kafka-Crash-Course) - a quick Kafka crash course with essential definitions.
 - [FAQs](FAQs)
-- [Events](Events)
-- [Durability](Durability)
-- [Fault Tolerance](https://github.com/jet/kafunk/wiki/Fault-Tolerance)
-- [Broker Versions](Broker-Versions)
-- [Application Scenarios](Application-Scenarios)
+- [Events](Events) - descriptions of log messages.
+- [Durability](Durability) - how to ensure consistency and avoid message loss.
+- [Fault Tolerance](https://github.com/jet/kafunk/wiki/Fault-Tolerance) - describes retry policies, etc.
+- [Broker Versions](Broker-Versions) - describes how Kafunk manages protocol versions.
+- [Application Scenarios](Application-Scenarios) - describes common uses of Kafka in different service types.
